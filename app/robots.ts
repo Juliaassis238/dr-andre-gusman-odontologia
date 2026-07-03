@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://drandregusman.github.io/sitemap.xml",
+    sitemap: "https://juliaassis238.github.io/dr-andre-gusman-odontologia/sitemap.xml",
   };
 }

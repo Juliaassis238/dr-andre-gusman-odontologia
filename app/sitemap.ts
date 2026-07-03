@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = "https://drandregusman.github.io";
+const siteUrl = "https://juliaassis238.github.io/dr-andre-gusman-odontologia";
 
 const routes = [
   "",

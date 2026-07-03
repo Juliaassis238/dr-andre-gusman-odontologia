@@ -9,7 +9,7 @@ import { PhotoGalleryCarousel } from "@/components/PhotoGalleryCarousel";
 
 export const metadata: Metadata = {
   title: `${clinic.doctorName} — Odontologia Avançada em Sorocaba`,
-  description: clinic.about,
+  description: clinic.about.intro,
 };
 
 export default function HomePage() {
@@ -76,7 +76,7 @@ export default function HomePage() {
             </h2>
             <div className="mt-8 h-1 w-20 bg-champagne-deep dark:bg-champagne" />
             <p className="mt-10 text-lg leading-relaxed text-graphite-soft dark:text-paper/70">
-              {clinic.about}
+              {clinic.about.intro}
             </p>
             <div className="mt-12">
               <Link href="/sobre/" className="btn-outline">

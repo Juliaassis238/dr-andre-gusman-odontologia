@@ -28,7 +28,7 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://drandregusman.github.io";
+const siteUrl = "https://juliaassis238.github.io/dr-andre-gusman-odontologia";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: `${clinic.doctorName} — ${clinic.tagline} em ${clinic.city}`,
     template: `%s — ${clinic.doctorName}`,
   },
-  description: clinic.about,
+  description: clinic.about.intro,
   keywords: [
     "dentista Sorocaba",
     "odontologia avançada",
@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: clinic.clinicName,
     title: `${clinic.doctorName} — ${clinic.tagline}`,
-    description: clinic.about,
+    description: clinic.about.intro,
     url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
     title: `${clinic.doctorName} — ${clinic.tagline}`,
-    description: clinic.about,
+    description: clinic.about.intro,
   },
   robots: {
     index: true,

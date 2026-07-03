@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/dr-andre-gusman-odontologia";
 import { motion, AnimatePresence } from "framer-motion";
 
 type MediaItem = {
@@ -88,7 +89,7 @@ export function PhotoGalleryCarousel() {
                 />
               ) : (
                 <video
-                  src={currentItem.url}
+                  src={(basePath || "") + currentItem.url}
                   controls
                   autoPlay
                   muted

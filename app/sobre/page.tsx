@@ -25,9 +25,12 @@ export default function SobrePage() {
             <h2 className="font-display text-3xl leading-tight text-graphite dark:text-paper">
               Tecnologia, técnica e acolhimento — em igual medida.
             </h2>
-            <p className="mt-6 text-sm leading-relaxed text-graphite-soft dark:text-paper/60">
-              {clinic.about}
-            </p>
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-graphite-soft dark:text-paper/60">
+              <p>{clinic.about.intro}</p>
+              <p>{clinic.about.expertise}</p>
+              <p>{clinic.about.current}</p>
+              <p>{clinic.about.philosophy}</p>
+            </div>
           </div>
         </Reveal>
 
