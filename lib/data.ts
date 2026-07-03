@@ -3,8 +3,10 @@
 
 export const clinic = {
   doctorName: "Dr. André Gusman",
+  fullName: "André Gusman Garcia de Oliveira",
+  cro: "168779",
   clinicName: "Dr. André Gusman & Equipe",
-  tagline: "Odontologia Avançada",
+  tagline: "Clínico Geral e Especializando em Prótese sobre implante",
   city: "Sorocaba",
   state: "SP",
   address: {
@@ -19,7 +21,7 @@ export const clinic = {
   contact: {
     email: "dr.andregusman@gmail.com",
     whatsapp: "+5515991574343",
-    whatsappDisplay: "+55 15 99157-4343",
+    whatsappDisplay: "(15) 99157-4343",
     phoneHref: "tel:+5515991574343",
     whatsappHref:
       "https://wa.me/5515991574343?text=Olá, encontrei o site e gostaria de agendar uma avaliação.",
@@ -31,16 +33,20 @@ export const clinic = {
       followers: "1.073 seguidores",
     },
     facebook: {
-      handle: "Dr. André Gusman & Equipe",
+      handle: "Dr André Gusman e equipe",
       url: "https://facebook.com/",
     },
   },
   hours: {
     weekdays: "Segunda a sexta · 07:00 – 18:30",
-    urgency: "Urgência odontológica 24 horas",
+    urgency: "Atendimento 24hs",
   },
-  about:
-    "Dr. André Gusman é um cirurgião-dentista formado pela UNISO, com vasta experiência em diversas áreas da odontologia, como urgências 24h e procedimentos cirúrgicos, alem de limpezas, clareamento, restaurações e tratamento de canal. Seu objetivo é proporcionar um atendimento humanizado e seguro, utilizando tecnologia de ponta para garantir os melhores resultados para seus pacientes.",
+  about: {
+    intro: "Sou cirurgião dentista formado pela Universidade de Sorocaba (UNISO), onde desenvolvi base sólida em odontologia clínica e descobri uma grande afinidade pela área de Prótese Dentária. Foi essa experiência que despertou meu interesse pela implantodontia e pelo propósito de devolver função, conforto e qualidade de vida aos pacientes.",
+    expertise: "Buscando oferecer tratamentos cada vez mais completos e atualizados, realizei cursos de Cirurgia Oral Menor e Venopunção aplicada ao I-PRF, uma técnica que utiliza componentes do próprio sangue do paciente para favorecer a cicatrização e contribuir para uma recuperação mais eficiente após procedimentos cirúrgicos e/ou estéticos.",
+    current: "Atualmente, estou me especializando em Implantodontia pela Arcus, aprofundando meus conhecimentos para oferecer soluções modernas, seguras e baseadas em evidências científicas.",
+    philosophy: "Acredito que um bom tratamento começa muito antes do procedimento. Começa na escuta, no respeito às necessidades de cada paciente e na construção de uma relação de confiança. A odontologia vai muito além da técnica. Por isso, busco unir atualização constante, planejamento cuidadoso e um atendimento verdadeiramente humano."
+  }
 };
 
 export type Procedure = {
@@ -49,43 +55,49 @@ export type Procedure = {
   short: string;
   description: string;
   image?: string;
+  highlights?: string[];
 };
 
 export const procedures: Procedure[] = [
   {
-    slug: "clareamento-dental",
-    name: "Clareamento dental",
-    short: "Seu sorriso, seu cartão de visita.",
-    description: "Realce o brilho do seu sorriso com procedimentos seguros e eficazes.",
-    image: "/images/service-1-clareamento.png",
-  },
-  {
-    slug: "odontopediatria",
-    name: "Odontopediatria",
-    short: "Cuidado e carinho para sorrisos que vão durar a vida toda.",
-    description: "Atendimento especializado para crianças em um ambiente acolhedor, seguro e preparado para elas.",
-    image: "/images/service-2-odontopediatria.png",
-  },
-  {
-    slug: "endodontia",
-    name: "Tratamento de Canal",
-    short: "Tecnologia e conforto no seu tratamento.",
-    description: "Tratamento endodôntico para salvar seu dente com conforto, segurança e tecnologia de ponta.",
-    image: "/images/service-3-canal.png",
-  },
-  {
-    slug: "protese",
-    name: "Próteses Dentárias",
-    short: "Soluções personalizadas para restaurar estética e funcionalidade.",
-    description: "Devolvemos o prazer de sorrir com segurança através de materiais de alta qualidade e resultados naturais.",
+    slug: "implantes-dentarios",
+    name: "Implantes Dentários",
+    short: "Recuperação da função mastigatória e da estética.",
+    description: "Reabilitação oral completa para pacientes que perderam um ou mais dentes, devolvendo segurança e autoestima.",
     image: "/images/service-4-protese.png",
+    highlights: ["Função mastigatória", "Estética natural", "Segurança ao sorrir"]
   },
   {
     slug: "cirurgia-oral",
     name: "Cirurgia Oral",
-    short: "Extrações e procedimentos cirúrgicos com precisão.",
-    description: "Extrações de sisos, canal tratado, de simples a complexa com segurança e precisão.",
+    short: "Procedimentos cirúrgicos com precisão e segurança.",
+    description: "Especialidade que abrange desde extrações de siso até pequenas cirurgias bucais complexas.",
     image: "/images/service-5-cirurgia.png",
+    highlights: ["Extração de siso", "Dentes inclusos", "Cirurgias complexas", "Pequenas cirurgias bucais"]
+  },
+  {
+    slug: "urgencia-odontologica",
+    name: "Urgência Odontológica 24h",
+    short: "Atendimento imediato para alívio da dor.",
+    description: "Plantão preparado para resolver emergências a qualquer hora do dia ou da noite.",
+    image: "/images/procedimento-limpeza.jpg",
+    highlights: ["Dor intensa", "Tratamento de canal", "Dente quebrado", "Traumas", "Atendimento 24hs"]
+  },
+  {
+    slug: "laserterapia",
+    name: "Laserterapia",
+    short: "Tecnologia para controle de dor e cicatrização.",
+    description: "Uso de laser para diversos tratamentos terapêuticos e auxílio na recuperação pós-operatória.",
+    image: "/images/procedimento-clareamento.jpg",
+    highlights: ["DTM muscular", "Nevralgia do trigêmeo", "Pós-operatório", "Herpes e aftas", "Controle de dor"]
+  },
+  {
+    slug: "odontologia-preventiva",
+    name: "Odontologia Preventiva",
+    short: "O melhor tratamento é a prevenção.",
+    description: "Cuidados regulares para manter a saúde bucal em dia e evitar problemas futuros.",
+    image: "/images/procedimento-limpeza.jpg",
+    highlights: ["Limpeza", "Restaurações", "Clareamento", "Bruxismo", "Odontopediatria"]
   },
 ];
 
@@ -93,135 +105,82 @@ export const cases = [
   { 
     title: "Clareamento dental", 
     detail: "Protocolo supervisionado · Resultados visíveis",
-    before: "/images/resultado-clareamento-before.png",
-    after: "/images/resultado-clareamento-after.png"
+    before: "/images/resultado-clareamento-before.jpg",
+    after: "/images/resultado-clareamento-after.jpg"
   },
   { 
     title: "Restauração estética", 
     detail: "Dentística avançada · Naturalidade e função",
-    before: "/images/resultado-restauracao-before.png",
-    after: "/images/resultado-restauracao-after.png"
+    before: "/images/resultado-restauracao-before.jpg",
+    after: "/images/resultado-restauracao-after.jpg"
   },
   { 
     title: "Reabilitação com prótese", 
     detail: "Planejamento funcional completo e seguro",
-    before: "/images/resultado-protese-before.png",
-    after: "/images/resultado-protese-after.png"
+    before: "/images/resultado-protese-before.jpg",
+    after: "/images/resultado-protese-after.jpg"
   },
 ];
 
 export const specializations = [
   {
-    title: "Cirurgia Oral",
-    description:
-      "Extrações simples e complexas, sisos inclusos e procedimentos cirúrgicos com planejamento por imagem.",
+    title: "Implantes e Próteses",
+    description: "Foco na reabilitação oral para devolver função e estética com materiais de alta qualidade."
   },
   {
-    title: "Endodontia",
-    description:
-      "Tratamento e retratamento de canal com tecnologia rotatória, preservando a estrutura dental original.",
+    title: "Cirurgia Oral Menor",
+    description: "Extrações e pequenos procedimentos cirúrgicos realizados com técnicas modernas de cicatrização como I-PRF."
   },
   {
-    title: "Odontologia Estética",
-    description:
-      "Clareamento, restaurações e dentística que equilibram naturalidade e precisão técnica.",
+    title: "Urgências 24h",
+    description: "Pronto atendimento para casos de dor, trauma ou qualquer emergência odontológica a qualquer hora."
   },
   {
-    title: "Disfunção Temporomandibular",
-    description:
-      "Diagnóstico e tratamento de bruxismo e DTM, com foco em conforto e função de longo prazo.",
-  },
-  {
-    title: "Odontopediatria",
-    description:
-      "Atendimento humanizado para os pacientes mais jovens, do primeiro dente à adolescência.",
-  },
-  {
-    title: "Urgência 24 Horas",
-    description:
-      "Estrutura de plantão para dor aguda, trauma e infecção — todos os dias, a qualquer hora.",
-  },
+    title: "Laserterapia",
+    description: "Tratamento auxiliar para controle de dor, DTM e aceleração da cicatrização tecidual."
+  }
 ];
 
 export const timeline = [
   {
     year: "Formação",
-    title: "Graduação em Odontologia",
-    description:
-      "Base científica sólida e primeiros passos em cirurgia, dentística e atendimento clínico.",
+    title: "Graduação em Odontologia (UNISO)",
+    description: "Base sólida em odontologia clínica e descoberta da afinidade pela Prótese Dentária."
   },
   {
     year: "Aprimoramento",
-    title: "Especialização em Cirurgia e Endodontia",
-    description:
-      "Aprofundamento técnico em procedimentos cirúrgicos e tratamento de canal, com foco em conforto do paciente.",
+    title: "Cirurgia Oral e I-PRF",
+    description: "Cursos de Cirurgia Oral Menor e Venopunção aplicada ao I-PRF para melhor cicatrização."
   },
   {
-    year: "Consultório Próprio",
-    title: "Abertura da clínica em Sorocaba",
-    description:
-      "Início do atendimento na R. Prof. Toledo, 264, no Centro de Sorocaba, com estrutura própria e equipe dedicada.",
-  },
-  {
-    year: "Expansão",
-    title: "Estrutura de urgência 24 horas",
-    description:
-      "Ampliação do atendimento para cobrir urgências odontológicas a qualquer hora, todos os dias da semana.",
+    year: "Especialização",
+    title: "Implantodontia (Arcus)",
+    description: "Aprofundamento em soluções modernas e seguras para reabilitação oral."
   },
   {
     year: "Hoje",
-    title: "Odontologia Avançada",
-    description:
-      "Mais de mil pacientes acompanhados, unindo tecnologia, técnica e acolhimento em cada sorriso transformado.",
-  },
+    title: "Atendimento Humanizado",
+    description: "Foco na escuta e construção de confiança para tratamentos clínicos e urgências 24h."
+  }
 ];
 
 export const testimonials = [
   {
-    name: "Paciente de urgência",
+    name: "Avaliação Google",
     rating: 5,
-    text: "Fui atendido de madrugada com uma dor forte e o cuidado foi excelente do início ao fim. Recomendo de olhos fechados.",
-  },
-  {
-    name: "Paciente de clareamento",
-    rating: 5,
-    text: "Resultado natural, sem sensibilidade, e um acompanhamento muito atencioso durante todo o tratamento.",
-  },
-  {
-    name: "Paciente de canal",
-    rating: 5,
-    text: "Tratamento de canal tranquilo, sem dor, com explicação clara de cada etapa. Profissionalismo do começo ao fim.",
-  },
-  {
-    name: "Mãe de paciente infantil",
-    rating: 5,
-    text: "Minha filha tinha medo de dentista e saiu sorrindo da consulta. Atendimento pediátrico impecável.",
-  },
+    text: "Hoje possuo mais de 200 avaliações 5 estrelas em nossas páginas do Google, refletindo o compromisso com a qualidade e o atendimento humano."
+  }
 ];
 
 export const contentArticles = [
   {
-    title: "Como cuidar do seu sorriso no dia a dia",
-    excerpt:
-      "Pequenos hábitos que fazem grande diferença na saúde bucal a longo prazo.",
-    category: "Prevenção",
+    title: "A importância do I-PRF na cicatrização",
+    excerpt: "Entenda como componentes do seu próprio sangue podem ajudar na sua recuperação cirúrgica.",
+    category: "Tecnologia"
   },
   {
-    title: "O que esperar de uma extração de siso",
-    excerpt:
-      "Do planejamento à recuperação: entenda cada etapa do procedimento cirúrgico.",
-    category: "Cirurgia",
-  },
-  {
-    title: "Bruxismo: sinais de alerta e tratamento",
-    excerpt:
-      "Como identificar o hábito de ranger os dentes e proteger sua articulação.",
-    category: "DTM",
-  },
-  {
-    title: "Clareamento dental: mitos e verdades",
-    excerpt:
-      "Separamos fato de ficção sobre um dos procedimentos estéticos mais procurados.",
-    category: "Estética",
-  },
+    title: "Quando procurar uma urgência 24h?",
+    excerpt: "Saiba identificar os sinais de que você precisa de um atendimento odontológico imediato.",
+    category: "Urgência"
+  }
 ];

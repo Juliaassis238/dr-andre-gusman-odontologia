@@ -4,41 +4,53 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-const GALLERY_IMAGES = [
-  "/images/gallery/IMG_3080.JPG",
-  "/images/gallery/IMG_3081.JPG",
-  "/images/gallery/IMG_3082.JPG",
-  "/images/gallery/IMG_3083.JPG",
-  "/images/gallery/IMG_3084.JPG",
-  "/images/gallery/IMG_3085.JPG",
-  "/images/gallery/IMG_3086.JPG",
-  "/images/gallery/IMG_3087.JPG",
+type MediaItem = {
+  type: "image" | "video";
+  url: string;
+};
+
+const GALLERY_ITEMS: MediaItem[] = [
+  { type: "video", url: "/videos/video_1.mp4" },
+  { type: "video", url: "/videos/video_2.mp4" },
+  { type: "video", url: "/videos/video_3.mp4" },
+  { type: "image", url: "/images/gallery/new/foto_1.jpg" },
+  { type: "image", url: "/images/gallery/new/foto_2.jpg" },
+  { type: "image", url: "/images/gallery/new/foto_3.jpg" },
+  { type: "image", url: "/images/gallery/new/foto_4.jpg" },
+  { type: "image", url: "/images/gallery/new/foto_5.jpg" },
+  { type: "image", url: "/images/gallery/new/foto_6.jpg" },
+  { type: "image", url: "/images/gallery/IMG_3080.JPG" },
+  { type: "image", url: "/images/gallery/IMG_3081.JPG" },
+  { type: "image", url: "/images/gallery/IMG_3082.JPG" },
+  { type: "image", url: "/images/gallery/IMG_3083.JPG" },
 ];
 
 export function PhotoGalleryCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % GALLERY_IMAGES.length);
+    setCurrentIndex((prev) => (prev + 1) % GALLERY_ITEMS.length);
   };
 
   const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+    setCurrentIndex((prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
   };
+
+  const currentItem = GALLERY_ITEMS[currentIndex];
 
   return (
     <section className="relative w-full overflow-hidden bg-paper py-20 dark:bg-ink">
       <div className="container-edit">
-        <div className="flex items-center justify-between mb-10">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-6">
           <div>
-            <p className="eyebrow mb-2 text-champagne-deep dark:text-champagne">Galeria</p>
-            <h2 className="font-display text-3xl text-graphite dark:text-paper sm:text-4xl">Excelência em Odontologia.</h2>
+            <p className="eyebrow mb-2 text-champagne-deep dark:text-champagne">Galeria Premium</p>
+            <h2 className="font-display text-3xl text-graphite dark:text-paper sm:text-4xl">Estrutura e Resultados.</h2>
           </div>
           <div className="flex gap-4">
             <button 
               onClick={prev}
               className="group flex h-12 w-12 items-center justify-center rounded-full border border-graphite/10 text-graphite transition-all hover:border-champagne-deep hover:text-champagne-deep dark:border-paper/20 dark:text-paper dark:hover:border-champagne dark:hover:text-champagne"
-              aria-label="Imagem anterior"
+              aria-label="Item anterior"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -47,7 +59,7 @@ export function PhotoGalleryCarousel() {
             <button 
               onClick={next}
               className="group flex h-12 w-12 items-center justify-center rounded-full border border-graphite/10 text-graphite transition-all hover:border-champagne-deep hover:text-champagne-deep dark:border-paper/20 dark:text-paper dark:hover:border-champagne dark:hover:text-champagne"
-              aria-label="Próxima imagem"
+              aria-label="Próximo item"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -56,35 +68,46 @@ export function PhotoGalleryCarousel() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-sm shadow-2xl md:aspect-[16/9]">
+        <div className="relative aspect-[4/5] md:aspect-[16/9] w-full overflow-hidden rounded-sm bg-ink/5 dark:bg-paper/5 shadow-2xl">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentIndex}
-              initial={{ opacity: 0, scale: 1.05 }}
+              initial={{ opacity: 0, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="relative h-full w-full"
+              className="relative h-full w-full flex items-center justify-center"
             >
-              <Image
-                src={GALLERY_IMAGES[currentIndex]}
-                alt={`Imagem da galeria ${currentIndex + 1}`}
-                fill
-                className="object-cover"
-                unoptimized
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/30 via-transparent to-transparent" />
+              {currentItem.type === "image" ? (
+                <Image
+                  src={currentItem.url}
+                  alt={`Galeria item ${currentIndex + 1}`}
+                  fill
+                  className="object-contain"
+                  unoptimized
+                />
+              ) : (
+                <video
+                  src={currentItem.url}
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-contain"
+                />
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
         
-        <div className="mt-8 flex justify-center gap-3">
-          {GALLERY_IMAGES.map((_, idx) => (
+        <div className="mt-8 flex justify-center gap-2 flex-wrap">
+          {GALLERY_ITEMS.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrentIndex(idx)}
-              className={`h-1 transition-all duration-500 ${idx === currentIndex ? "w-12 bg-champagne-deep dark:bg-champagne" : "w-6 bg-graphite/10 dark:bg-paper/10"}`}
-              aria-label={`Ir para imagem ${idx + 1}`}
+              className={`h-1.5 transition-all duration-500 rounded-full ${idx === currentIndex ? "w-8 bg-champagne-deep dark:bg-champagne" : "w-2 bg-graphite/10 dark:bg-paper/10"}`}
+              aria-label={`Ir para item ${idx + 1}`}
             />
           ))}
         </div>
